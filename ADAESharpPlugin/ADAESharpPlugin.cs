@@ -9,23 +9,31 @@ using XPNet;
 
 public class ADAESharpPlugin : IXPlanePlugin
 {
-    private readonly AutoBrakeEnhancement _abe;
-    private IXPFlightLoopHook _loopHook;
-    private IXPlaneApi _api;
+    private readonly AutoBrakeEnhancement? _abe;
+    private IXPFlightLoopHook? _loopHook;
+    private IXPlaneApi? _api;
 
     public ADAESharpPlugin(IXPlaneApi api)
     {
-        _api = api ?? throw new ArgumentNullException(nameof(api));
-        _abe = new AutoBrakeEnhancement();
+        try
+        {
+            _api = api ?? throw new ArgumentNullException(nameof(api));
+            _abe = new AutoBrakeEnhancement();
 
-        // Register a flight loop hook to run every frame
-        _loopHook = _api.Processing.RegisterFlightLoopHook(TimeSpan.Zero,
-            (elapsedSinceLastCall, elapsedTimeSinceLastFlightLoop, counter) 
-            => {
-                _abe.ADAE((float)elapsedSinceLastCall.TotalSeconds);
-                return TimeSpan.Zero;
-            }
-        );
+            // Register a flight loop hook to run every frame
+            _loopHook = _api.Processing.RegisterFlightLoopHook(TimeSpan.Zero,
+                (elapsedSinceLastCall, elapsedTimeSinceLastFlightLoop, counter)
+                =>
+                {
+                    _abe.ADAE((float)elapsedSinceLastCall.TotalSeconds);
+                    return TimeSpan.Zero;
+                }
+            );
+        }
+        catch (Exception ex) { 
+            Console.WriteLine(ex.ToString());
+        }
+
     }
 
     /// <summary>
