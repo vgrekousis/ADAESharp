@@ -7,10 +7,13 @@
     <Nullable>enable</Nullable>
     <SelfContained>false</SelfContained>
     <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+	<GenerateRuntimeConfigurationFiles>true</GenerateRuntimeConfigurationFiles>
   </PropertyGroup>
 
   <ItemGroup>
     <PackageReference Include="XPNet.CLR" Version="0.1.5" />
+    <PackageReference Include="XPNet.Native.macOS" Version="0.1.5" />
+    <PackageReference Include="XPNet.Native.Windows" Version="0.1.5" />
   </ItemGroup>
 
   <ItemGroup>
