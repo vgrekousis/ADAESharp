@@ -28,9 +28,6 @@ public class ADAESharpPlugin : IXPlanePlugin
         );
     }
 
-
-
-
     /// <summary>
     /// Called when the plugin is enabled in X-Plane.
     /// Resolve DataRefs here so ADAE has valid inputs before first tick.
